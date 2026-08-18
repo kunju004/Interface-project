@@ -1,0 +1,20 @@
+run_id: discover-20260815T210339Z-82136a79
+capability_id: legacy-cu.prepare-subaccount-review
+status: success
+outputs:
+  review_reference: REV-B3731596
+evidence:
+  log_path: evidence/discover-20260815T210339Z-82136a79.jsonl
+  screenshots:
+  - evidence/discover-20260815T210339Z-82136a79-start.png
+  - evidence/discover-20260815T210339Z-82136a79-success.png
+  trace_path: evidence/discover-20260815T210339Z-82136a79-trace.zip
+  artifact_path: artifacts/open-subaccount.yaml
+  result_path: evidence/discover-20260815T210339Z-82136a79-result.yaml
+metrics:
+  started_at: '2026-08-15T21:03:39.169122Z'
+  finished_at: '2026-08-15T21:03:48.662467Z'
+  duration_ms: 9493
+  steps_attempted: 8
+  retries: 0
+  model_calls: 0

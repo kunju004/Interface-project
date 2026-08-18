@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ui-capability-runtime"
+version = "0.1.0"
+description = "LLM discovery to deterministic, policy-checked UI capability replay"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Candidate"}]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.32,<1",
+  "playwright>=1.49,<2",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0,<7",
+  "typer>=0.15,<1",
+  "rich>=13.9,<15",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.75,<3"]
+gemini = ["google-genai>=1.30,<2"]
+live = ["google-genai>=1.30,<2", "openai>=1.75,<3"]
+dev = ["pytest>=8.3,<10", "pytest-asyncio>=0.25,<2", "httpx>=0.28,<1"]
+
+[project.scripts]
+capability-runtime = "capability_runtime.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["capability_runtime*", "demo_app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100

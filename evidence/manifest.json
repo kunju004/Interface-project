@@ -1,0 +1,249 @@
+{
+  "manifest_version": "1.0",
+  "generated_at": "2026-08-15T21:09:15.256477+00:00",
+  "provenance_notice": "The checked-in discovery evidence is an offline test-double run. Put genuine model evidence in evidence/live before submission.",
+  "example_artifact": {
+    "path": "example-capability.yaml",
+    "sha256": "e7822cab349cc1334083a128e25b4d44ff6b055beb75692bc7061b9323ad54d1",
+    "bytes": 23269
+  },
+  "scenarios": [
+    {
+      "name": "offline_discovery",
+      "run_id": "discover-20260815T210339Z-82136a79",
+      "provenance": "scripted-test-double",
+      "purpose": "Offline validation of discovery, recording, compilation, and evidence plumbing; not the required genuine LLM run.",
+      "files": {
+        "discover-20260815T210339Z-82136a79-result.yaml": {
+          "sha256": "ec10315715e07eb10dd121b9de7426d25be318241b4b0b372d471356e5905b89",
+          "bytes": 713
+        },
+        "discover-20260815T210339Z-82136a79-start.png": {
+          "sha256": "01ccf8950a7131d3c7bf8224ab0f36d4eaecf458e1838d70b7f63360835f3f46",
+          "bytes": 32865
+        },
+        "discover-20260815T210339Z-82136a79-success.png": {
+          "sha256": "d77126e962dbdea054b206fa989c748488c07d58ec7d026707617169464fa806",
+          "bytes": 53497
+        },
+        "discover-20260815T210339Z-82136a79-trace.zip": {
+          "sha256": "4dbae3c4d3af1aa777a34d4b75cfc5ca53aba25638a655e348e75a8384ed2f45",
+          "bytes": 1102326
+        },
+        "discover-20260815T210339Z-82136a79.jsonl": {
+          "sha256": "5cfd8fab4687d3b292fba0bc9c3b3c25a693365f9d823c1c3dcb1aa36c908d41",
+          "bytes": 11229
+        }
+      },
+      "status": "success",
+      "outcome_code": null,
+      "metrics": {
+        "started_at": "2026-08-15T21:03:39.169122Z",
+        "finished_at": "2026-08-15T21:03:48.662467Z",
+        "duration_ms": 9493,
+        "steps_attempted": 8,
+        "retries": 0,
+        "model_calls": 0
+      }
+    },
+    {
+      "name": "deterministic_happy_replay",
+      "run_id": "replay-20260815T210351Z-a562c9a6",
+      "provenance": "artifact-only replay",
+      "purpose": "Successful no-model replay with typed output extraction.",
+      "files": {
+        "replay-20260815T210351Z-a562c9a6-result.yaml": {
+          "sha256": "941d02b06fc81922557958757cff9b65a913a1c0a15258d2c0b84c279bff32a8",
+          "bytes": 653
+        },
+        "replay-20260815T210351Z-a562c9a6-start.png": {
+          "sha256": "01ccf8950a7131d3c7bf8224ab0f36d4eaecf458e1838d70b7f63360835f3f46",
+          "bytes": 32865
+        },
+        "replay-20260815T210351Z-a562c9a6-success.png": {
+          "sha256": "d77126e962dbdea054b206fa989c748488c07d58ec7d026707617169464fa806",
+          "bytes": 53497
+        },
+        "replay-20260815T210351Z-a562c9a6-trace.zip": {
+          "sha256": "19e6a7fe04a9a5e4a3b9122b2435e7be3a5f297efccb6b5c578e25e01757659b",
+          "bytes": 419715
+        },
+        "replay-20260815T210351Z-a562c9a6.jsonl": {
+          "sha256": "a1d237418874790fb13235e9b04889ead3c898a3456f1a6c50df35c44b8c099b",
+          "bytes": 4283
+        }
+      },
+      "status": "success",
+      "outcome_code": null,
+      "metrics": {
+        "started_at": "2026-08-15T21:03:51.302626Z",
+        "finished_at": "2026-08-15T21:04:00.028288Z",
+        "duration_ms": 8725,
+        "steps_attempted": 8,
+        "retries": 0,
+        "model_calls": 0
+      }
+    },
+    {
+      "name": "business_outcome_not_found",
+      "run_id": "replay-20260815T210402Z-9d4a0cb6",
+      "provenance": "artifact-only replay",
+      "purpose": "Expected business outcome is separated from failure.",
+      "files": {
+        "replay-20260815T210402Z-9d4a0cb6-result.yaml": {
+          "sha256": "c6da3764af1a6c8e91565f5b2e3629d1ba16c2e07cbd7e466bf874c5efc41464",
+          "bytes": 624
+        },
+        "replay-20260815T210402Z-9d4a0cb6-start.png": {
+          "sha256": "01ccf8950a7131d3c7bf8224ab0f36d4eaecf458e1838d70b7f63360835f3f46",
+          "bytes": 32865
+        },
+        "replay-20260815T210402Z-9d4a0cb6-trace.zip": {
+          "sha256": "8216f797bcd880518196494b77c3b34aaae617dfa5924c65713f4812876d94af",
+          "bytes": 177118
+        },
+        "replay-20260815T210402Z-9d4a0cb6.jsonl": {
+          "sha256": "54c87a8b33a829bdc5a26aaf6827298f8facef29647ce11f9e669a02ad2fde81",
+          "bytes": 1793
+        }
+      },
+      "status": "business_outcome",
+      "outcome_code": "member_not_found",
+      "metrics": {
+        "started_at": "2026-08-15T21:04:02.703106Z",
+        "finished_at": "2026-08-15T21:04:05.310574Z",
+        "duration_ms": 2607,
+        "steps_attempted": 2,
+        "retries": 0,
+        "model_calls": 0
+      }
+    },
+    {
+      "name": "recoverable_transient",
+      "run_id": "replay-20260815T210421Z-7f140da3",
+      "provenance": "artifact-only replay",
+      "purpose": "Known transient state is detected and recovered with a bounded retry.",
+      "files": {
+        "replay-20260815T210421Z-7f140da3-result.yaml": {
+          "sha256": "0132ef4a24ddcda519018ba47a1e7f48cfe101b5ad8f0a52689fbd5674a12960",
+          "bytes": 654
+        },
+        "replay-20260815T210421Z-7f140da3-start.png": {
+          "sha256": "01ccf8950a7131d3c7bf8224ab0f36d4eaecf458e1838d70b7f63360835f3f46",
+          "bytes": 32865
+        },
+        "replay-20260815T210421Z-7f140da3-success.png": {
+          "sha256": "e221fb69e737358a1578be2d670a1ae993972862ed58c833fb97351694ecb5c5",
+          "bytes": 53170
+        },
+        "replay-20260815T210421Z-7f140da3-trace.zip": {
+          "sha256": "e4474c8febc065ee8f3e0593ab9eabc38329adec8de1d205c4dcad5fb9a946f6",
+          "bytes": 426135
+        },
+        "replay-20260815T210421Z-7f140da3.jsonl": {
+          "sha256": "70431d8fcb47c660f254e2bb91b2732e0f131583b2310e4ab54a9e6a0249ba15",
+          "bytes": 4931
+        }
+      },
+      "status": "success",
+      "outcome_code": null,
+      "metrics": {
+        "started_at": "2026-08-15T21:04:21.282564Z",
+        "finished_at": "2026-08-15T21:04:31.313611Z",
+        "duration_ms": 10031,
+        "steps_attempted": 8,
+        "retries": 1,
+        "model_calls": 0
+      }
+    },
+    {
+      "name": "same_session_handoff",
+      "run_id": "replay-20260815T210437Z-939c8b98",
+      "provenance": "artifact-only replay plus demo operator",
+      "purpose": "Control lease transfers to a human actor on the same Playwright session and returns to automation.",
+      "files": {
+        "replay-20260815T210437Z-939c8b98-intervention.json": {
+          "sha256": "f6236ea1c143fda524da36bf52d6c5be69bed04b5ee773a379da9de45fd21302",
+          "bytes": 629
+        },
+        "replay-20260815T210437Z-939c8b98-intervention.png": {
+          "sha256": "3509afaf8d896cea45cbc267f40c0bef5013eab6cdba58eeace7a3974bd9933d",
+          "bytes": 34348
+        },
+        "replay-20260815T210437Z-939c8b98-result.yaml": {
+          "sha256": "1d8ad9d2b3d008a77387928a66f4c6726d237886232e5bbbf89994c8fe3892bf",
+          "bytes": 653
+        },
+        "replay-20260815T210437Z-939c8b98-start.png": {
+          "sha256": "01ccf8950a7131d3c7bf8224ab0f36d4eaecf458e1838d70b7f63360835f3f46",
+          "bytes": 32865
+        },
+        "replay-20260815T210437Z-939c8b98-success.png": {
+          "sha256": "67dc2beda07589776b082029d8d00c4f81004afb7cbb33a3f2d55b248f88cd11",
+          "bytes": 52507
+        },
+        "replay-20260815T210437Z-939c8b98-trace.zip": {
+          "sha256": "86b489607f18632f102c526088fb670cba6c61c9ad6024a8ba8e7cc4e23121a9",
+          "bytes": 478832
+        },
+        "replay-20260815T210437Z-939c8b98.jsonl": {
+          "sha256": "eed48e093e50b8b6a21f8ac11616e90fed9c72cb8e37ed09ce6bdeff8b70e6e1",
+          "bytes": 5898
+        }
+      },
+      "status": "success",
+      "outcome_code": null,
+      "metrics": {
+        "started_at": "2026-08-15T21:04:37.995137Z",
+        "finished_at": "2026-08-15T21:04:47.984222Z",
+        "duration_ms": 9989,
+        "steps_attempted": 8,
+        "retries": 0,
+        "model_calls": 0
+      }
+    },
+    {
+      "name": "cross_tenant_variant",
+      "run_id": "replay-20260815T210453Z-40b1b789",
+      "provenance": "artifact-only replay",
+      "purpose": "Base artifact replays on a differently labeled tenant variant via ranked locator fallbacks.",
+      "files": {
+        "replay-20260815T210453Z-40b1b789-result.yaml": {
+          "sha256": "e6506bba57c55a32ea87d793d1e44d107a8a1befd4e29b65d81539c49afb9296",
+          "bytes": 653
+        },
+        "replay-20260815T210453Z-40b1b789-start.png": {
+          "sha256": "38d2a260db887b90c67c0a963183ecd618504d5874c6ce6c15c10b866c5c0ea5",
+          "bytes": 32516
+        },
+        "replay-20260815T210453Z-40b1b789-success.png": {
+          "sha256": "f322a7fdc4cc03142225682e33e049cdda911e600d0397b6269ad03006b34ab9",
+          "bytes": 51669
+        },
+        "replay-20260815T210453Z-40b1b789-trace.zip": {
+          "sha256": "6dec1b060fd9672723f9301b2cb8dcdad07c3a2473977185d37ee3d61bf15b72",
+          "bytes": 408541
+        },
+        "replay-20260815T210453Z-40b1b789.jsonl": {
+          "sha256": "cf9548e8a522d17358116146fd785922889a9fb7599abb7f298641c548a9b4be",
+          "bytes": 4283
+        }
+      },
+      "status": "success",
+      "outcome_code": null,
+      "metrics": {
+        "started_at": "2026-08-15T21:04:53.432421Z",
+        "finished_at": "2026-08-15T21:05:02.484823Z",
+        "duration_ms": 9052,
+        "steps_attempted": 8,
+        "retries": 0,
+        "model_calls": 0
+      }
+    }
+  ],
+  "redaction_check": {
+    "scope": "structured logs and YAML/JSON results",
+    "synthetic_sensitive_literals_found": 0,
+    "note": "Screenshot and trace fixtures use only synthetic data; production deployments require stricter trace retention and visual redaction controls."
+  }
+}

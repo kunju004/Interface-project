@@ -1,0 +1,884 @@
+schema_version: '1.0'
+capability:
+  id: legacy-cu.prepare-subaccount-review
+  name: Prepare sub-account and reach review
+  description: Look up a member, populate a new sub-account request, extract its review
+    reference, and stop before the irreversible create action.
+  version: 1.0.0
+  approval_state: draft
+  created_at: '2026-08-18T05:31:32.877558Z'
+  source_run_id: discover-20260818T053034Z-93ed6c82
+  discovery_provider: gemini-generate-content
+  discovery_model: gemini-3.1-flash-lite
+target:
+  surface: web
+  app_family: legacy-cu-console
+  entrypoint_template: http://127.0.0.1:8765/tenant/{{tenant}}
+  recorded_variant: acme
+  version: demo-1
+  variant_input: tenant
+contract:
+  inputs:
+  - name: tenant
+    type: string
+    description: Institution configuration variant.
+    required: true
+    sensitivity: public
+    validation:
+      enum:
+      - acme
+      - pine
+  - name: member_id
+    type: string
+    description: Synthetic member identifier used for lookup.
+    required: true
+    sensitivity: pii
+    validation:
+      pattern: ^[0-9]{5}$
+  - name: account_type
+    type: string
+    description: Sub-account product type.
+    required: true
+    sensitivity: internal
+    validation:
+      enum:
+      - Savings
+      - Checking
+      - Money Market
+  - name: nickname
+    type: string
+    description: Display nickname for the prepared account.
+    required: true
+    sensitivity: internal
+    validation:
+      pattern: ^.{1,40}$
+  - name: opening_deposit
+    type: money
+    description: Opening deposit amount; demo range is 0.00 through 5000.00.
+    required: true
+    sensitivity: financial
+    validation:
+      minimum: 0.0
+      maximum: 5000.0
+  outputs:
+  - name: review_reference
+    type: string
+    description: Deterministic reference shown on the non-mutating review screen.
+    sensitivity: internal
+    required: true
+steps:
+- id: step-01
+  description: I need to enter the member ID into the lookup field to proceed with
+    the account creation process.
+  action: fill
+  target:
+    semantic_name: Member Number
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Member Number
+      role: textbox
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: label
+      value: Member Number
+      exact: true
+      confidence: 0.96
+      rationale: associated visible form label
+    - strategy: css
+      value: input[name="member_id"]
+      exact: true
+      confidence: 0.68
+      rationale: stable attribute CSS fallback
+    - strategy: coordinates
+      value: 120.0,136.3
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: input
+      nearby_text: Member Number
+      stable_attributes:
+        name: member_id
+  value_template: '{{member_id}}'
+  risk: reversible
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: value_equals
+    target:
+      semantic_name: Member Number
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Member Number
+        role: textbox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: Member Number
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: css
+        value: input[name="member_id"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 120.0,136.3
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: input
+        nearby_text: Member Number
+        stable_attributes:
+          name: member_id
+    expected: '{{member_id}}'
+    timeout_ms: 3000
+    description: field contains the contracted invocation value
+- id: step-02
+  description: Initiate member lookup for the provided member ID.
+  action: click
+  target:
+    semantic_name: Search
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Search
+      role: button
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: text
+      value: Search
+      exact: true
+      confidence: 0.78
+      rationale: visible text fallback
+    - strategy: css
+      value: table > tbody > tr:nth-of-type(2) > td > button
+      exact: true
+      confidence: 0.3
+      rationale: structural CSS last resort
+    - strategy: coordinates
+      value: 95.0,184.3
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: button
+      input_type: submit
+      nearby_text: Search
+      stable_attributes:
+        type: submit
+  risk: read_only
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: visible
+    target:
+      semantic_name: Open Sub-Account
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Open Sub-Account
+        role: button
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: text
+        value: Open Sub-Account
+        exact: true
+        confidence: 0.78
+        rationale: visible text fallback
+      - strategy: css
+        value: html > body > div > form > button
+        exact: true
+        confidence: 0.3
+        rationale: structural CSS last resort
+      - strategy: coordinates
+        value: 96.4,270.3
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: button
+        input_type: submit
+        nearby_text: Open Sub-Account
+        stable_attributes:
+          type: submit
+    timeout_ms: 3000
+    description: next-state control 'Open Sub-Account' is visible
+- id: step-03
+  description: Clicking 'Open Sub-Account' to proceed with the sub-account creation
+    process.
+  action: click
+  target:
+    semantic_name: Open Sub-Account
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Open Sub-Account
+      role: button
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: text
+      value: Open Sub-Account
+      exact: true
+      confidence: 0.78
+      rationale: visible text fallback
+    - strategy: css
+      value: html > body > div > form > button
+      exact: true
+      confidence: 0.3
+      rationale: structural CSS last resort
+    - strategy: coordinates
+      value: 96.4,270.3
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: button
+      input_type: submit
+      nearby_text: Open Sub-Account
+      stable_attributes:
+        type: submit
+  risk: reversible
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: visible
+    target:
+      semantic_name: Account Type -- Select -- Savings Checking Money Market
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Account Type -- Select -- Savings Checking Money Market
+        role: combobox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: 'Account Type
+
+
+          -- Select --
+
+          Savings
+
+          Checking
+
+          Money Market'
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: text
+        value: -- Select -- Savings Checking Money Market
+        exact: true
+        confidence: 0.78
+        rationale: visible text fallback
+      - strategy: css
+        value: select[name="account_type"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 98.8,136.1
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: select
+        nearby_text: Account Type -- Select -- Savings Checking Money Market
+        stable_attributes:
+          name: account_type
+    timeout_ms: 3000
+    description: next-state control 'Account Type -- Select -- Savings Checking Money
+      Market' is visible
+- id: step-04
+  description: Selecting the requested account type from the dropdown menu.
+  action: select
+  target:
+    semantic_name: Account Type -- Select -- Savings Checking Money Market
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Account Type -- Select -- Savings Checking Money Market
+      role: combobox
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: label
+      value: 'Account Type
+
+
+        -- Select --
+
+        Savings
+
+        Checking
+
+        Money Market'
+      exact: true
+      confidence: 0.96
+      rationale: associated visible form label
+    - strategy: text
+      value: -- Select -- Savings Checking Money Market
+      exact: true
+      confidence: 0.78
+      rationale: visible text fallback
+    - strategy: css
+      value: select[name="account_type"]
+      exact: true
+      confidence: 0.68
+      rationale: stable attribute CSS fallback
+    - strategy: coordinates
+      value: 98.8,136.1
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: select
+      nearby_text: Account Type -- Select -- Savings Checking Money Market
+      stable_attributes:
+        name: account_type
+  value_template: '{{account_type}}'
+  risk: reversible
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: value_equals
+    target:
+      semantic_name: Account Type -- Select -- Savings Checking Money Market
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Account Type -- Select -- Savings Checking Money Market
+        role: combobox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: 'Account Type
+
+
+          -- Select --
+
+          Savings
+
+          Checking
+
+          Money Market'
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: text
+        value: -- Select -- Savings Checking Money Market
+        exact: true
+        confidence: 0.78
+        rationale: visible text fallback
+      - strategy: css
+        value: select[name="account_type"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 98.8,136.1
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: select
+        nearby_text: Account Type -- Select -- Savings Checking Money Market
+        stable_attributes:
+          name: account_type
+    expected: '{{account_type}}'
+    timeout_ms: 3000
+    description: field contains the contracted invocation value
+- id: step-05
+  description: Filling in the account nickname as required by the goal.
+  action: fill
+  target:
+    semantic_name: Account Nickname
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Account Nickname
+      role: textbox
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: label
+      value: Account Nickname
+      exact: true
+      confidence: 0.96
+      rationale: associated visible form label
+    - strategy: css
+      value: input[name="nickname"]
+      exact: true
+      confidence: 0.68
+      rationale: stable attribute CSS fallback
+    - strategy: coordinates
+      value: 120.0,202.3
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: input
+      nearby_text: Account Nickname
+      stable_attributes:
+        name: nickname
+  value_template: '{{nickname}}'
+  risk: reversible
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: value_equals
+    target:
+      semantic_name: Account Nickname
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Account Nickname
+        role: textbox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: Account Nickname
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: css
+        value: input[name="nickname"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 120.0,202.3
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: input
+        nearby_text: Account Nickname
+        stable_attributes:
+          name: nickname
+    expected: '{{nickname}}'
+    timeout_ms: 3000
+    description: field contains the contracted invocation value
+- id: step-06
+  description: Filling the opening deposit field with the required value.
+  action: fill
+  target:
+    semantic_name: Opening Deposit
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Opening Deposit
+      role: textbox
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: label
+      value: Opening Deposit
+      exact: true
+      confidence: 0.96
+      rationale: associated visible form label
+    - strategy: css
+      value: input[name="opening_deposit"]
+      exact: true
+      confidence: 0.68
+      rationale: stable attribute CSS fallback
+    - strategy: coordinates
+      value: 120.0,268.8
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: input
+      nearby_text: Opening Deposit
+      stable_attributes:
+        name: opening_deposit
+  value_template: '{{opening_deposit}}'
+  risk: reversible
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: value_equals
+    target:
+      semantic_name: Opening Deposit
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Opening Deposit
+        role: textbox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: Opening Deposit
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: css
+        value: input[name="opening_deposit"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 120.0,268.8
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: input
+        nearby_text: Opening Deposit
+        stable_attributes:
+          name: opening_deposit
+    expected: '{{opening_deposit}}'
+    timeout_ms: 3000
+    description: field contains the contracted invocation value
+- id: step-07
+  description: The account details are filled, so I am clicking Review Account to
+    proceed to the review screen.
+  action: click
+  target:
+    semantic_name: Review Account
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Review Account
+      role: button
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: text
+      value: Review Account
+      exact: true
+      confidence: 0.78
+      rationale: visible text fallback
+    - strategy: css
+      value: table > tbody > tr:nth-of-type(4) > td > button
+      exact: true
+      confidence: 0.3
+      rationale: structural CSS last resort
+    - strategy: coordinates
+      value: 95.4,316.8
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: button
+      input_type: submit
+      nearby_text: Review Account
+      stable_attributes:
+        type: submit
+  risk: reversible
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: visible
+    target:
+      semantic_name: Review Reference
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Review Reference
+        role: textbox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: Review Reference
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: css
+        value: input[name="review_reference"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 642.4,330.8
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: input
+        nearby_text: Review Reference
+        stable_attributes:
+          name: review_reference
+    timeout_ms: 3000
+    description: next-state control 'Review Reference' is visible
+- id: step-08
+  description: Extracting the review reference from the review screen as required
+    by the goal.
+  action: extract
+  target:
+    semantic_name: Review Reference
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Review Reference
+      role: textbox
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: label
+      value: Review Reference
+      exact: true
+      confidence: 0.96
+      rationale: associated visible form label
+    - strategy: css
+      value: input[name="review_reference"]
+      exact: true
+      confidence: 0.68
+      rationale: stable attribute CSS fallback
+    - strategy: coordinates
+      value: 642.4,330.8
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: input
+      nearby_text: Review Reference
+      stable_attributes:
+        name: review_reference
+  output_name: review_reference
+  risk: read_only
+  timeout_ms: 10000
+  retry:
+    max_attempts: 2
+    backoff_ms: 350
+    retry_on:
+    - timeout
+    - detached
+    - transient_load
+  preconditions: []
+  checkpoint:
+  - kind: visible
+    target:
+      semantic_name: Review Reference
+      frame_path:
+      - name: workspace
+      candidates:
+      - strategy: role
+        value: Review Reference
+        role: textbox
+        exact: true
+        confidence: 0.98
+        rationale: accessibility role and user-facing name
+      - strategy: label
+        value: Review Reference
+        exact: true
+        confidence: 0.96
+        rationale: associated visible form label
+      - strategy: css
+        value: input[name="review_reference"]
+        exact: true
+        confidence: 0.68
+        rationale: stable attribute CSS fallback
+      - strategy: coordinates
+        value: 642.4,330.8
+        exact: true
+        confidence: 0.1
+        rationale: visual/desktop adapter fallback
+      fingerprint:
+        tag: input
+        nearby_text: Review Reference
+        stable_attributes:
+          name: review_reference
+    timeout_ms: 3000
+    description: output control remains visible
+success_condition:
+- kind: value_equals
+  target:
+    semantic_name: Review Reference
+    frame_path:
+    - name: workspace
+    candidates:
+    - strategy: role
+      value: Review Reference
+      role: textbox
+      exact: true
+      confidence: 0.98
+      rationale: accessibility role and user-facing name
+    - strategy: label
+      value: Review Reference
+      exact: true
+      confidence: 0.96
+      rationale: associated visible form label
+    - strategy: css
+      value: input[name="review_reference"]
+      exact: true
+      confidence: 0.68
+      rationale: stable attribute CSS fallback
+    - strategy: coordinates
+      value: 642.4,330.8
+      exact: true
+      confidence: 0.1
+      rationale: visual/desktop adapter fallback
+    fingerprint:
+      tag: input
+      nearby_text: Review Reference
+      stable_attributes:
+        name: review_reference
+  expected: REV-B3731596
+  timeout_ms: 3000
+  description: discovery-selected terminal value is present
+outcomes:
+- code: member_not_found
+  classification: business_outcome
+  description: No member exists for the supplied identifier.
+  when:
+  - kind: page_contains
+    expected: No member found
+    timeout_ms: 75
+    description: The app returned a legitimate not-found result.
+  result:
+    member_found: false
+- code: validation_error
+  classification: business_outcome
+  description: The application rejected invocation data as invalid.
+  when:
+  - kind: page_contains
+    expected: Validation error|Validation Error
+    timeout_ms: 75
+    description: The app displayed a known validation result.
+  result:
+    accepted: false
+- code: permission_denied
+  classification: hard_failure
+  description: The current operator is not authorized to service this member.
+  when:
+  - kind: page_contains
+    expected: Permission denied
+    timeout_ms: 75
+    description: A permission error is visible.
+  result: {}
+- code: manual_identity_review
+  classification: human_required
+  description: A human must complete the identity review in the same live session.
+  when:
+  - kind: page_contains
+    expected: Manual Identity Review Required
+    timeout_ms: 75
+    description: A manual-review gate is visible.
+  result: {}
+- code: transient_host_delay
+  classification: recoverable
+  description: The legacy host is temporarily slow and advertises an automatic retry.
+  when:
+  - kind: page_contains
+    expected: Temporary host delay
+    timeout_ms: 75
+    description: A known transient interstitial is visible.
+  result: {}
+  retry:
+    max_attempts: 3
+    backoff_ms: 500
+    retry_on:
+    - transient_load
+safety:
+  allowed_actions:
+  - navigate
+  - click
+  - fill
+  - select
+  - press
+  - wait
+  - extract
+  allowed_origins:
+  - http://127.0.0.1:8765
+  allowed_path_patterns:
+  - ^/health$
+  - ^/tenant/[^/]+(?:/.*)?$
+  max_unattended_risk: reversible
+  blocked_control_name_patterns:
+  - confirm\s+and\s+create
+  - delete
+  - post transaction
+  require_human_for:
+  - irreversible
+  never_persist:
+  - pii
+  - financial
+  - secret
+compatibility:
+  vendor_product: Legacy Credit Union Console
+  supported_versions:
+  - demo-1
+  tenant_overrides: {}
+  drift_fingerprint:
+    frame_name: workspace
+    form_fields: member_id,account_type,nickname,opening_deposit,review_reference
+artifact_digest: cb3c1b1f63c184a4a5c1ad058f152480d15ca9ee655099e11bb2d4feda2d95a2

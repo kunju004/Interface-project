@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+playwright-report/
+test-results/
+evidence/runtime-*/
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+artifacts/*-offline.yaml

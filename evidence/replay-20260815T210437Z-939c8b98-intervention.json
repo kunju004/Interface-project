@@ -1,0 +1,13 @@
+{
+  "id": "int-d4ba0ee440",
+  "run_id": "replay-20260815T210437Z-939c8b98",
+  "capability_id": "legacy-cu.prepare-subaccount-review",
+  "goal": "Look up a member, populate a new sub-account request, extract its review reference, and stop before the irreversible create action.",
+  "step_id": "step-02",
+  "reason": "A human must complete the identity review in the same live session.",
+  "current_url": "http://127.0.0.1:8765/tenant/acme",
+  "screenshot_path": "evidence/replay-20260815T210437Z-939c8b98-intervention.png",
+  "owner_before": "automation",
+  "owner_after": "human",
+  "created_at": "2026-08-15T21:04:41.036312Z"
+}

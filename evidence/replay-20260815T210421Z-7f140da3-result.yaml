@@ -1,0 +1,19 @@
+run_id: replay-20260815T210421Z-7f140da3
+capability_id: legacy-cu.prepare-subaccount-review
+status: success
+outputs:
+  review_reference: REV-001857C4
+evidence:
+  log_path: evidence/replay-20260815T210421Z-7f140da3.jsonl
+  screenshots:
+  - evidence/replay-20260815T210421Z-7f140da3-start.png
+  - evidence/replay-20260815T210421Z-7f140da3-success.png
+  trace_path: evidence/replay-20260815T210421Z-7f140da3-trace.zip
+  result_path: evidence/replay-20260815T210421Z-7f140da3-result.yaml
+metrics:
+  started_at: '2026-08-15T21:04:21.282564Z'
+  finished_at: '2026-08-15T21:04:31.313611Z'
+  duration_ms: 10031
+  steps_attempted: 8
+  retries: 1
+  model_calls: 0

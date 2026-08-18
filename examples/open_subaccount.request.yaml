@@ -1,0 +1,125 @@
+capability_id: legacy-cu.prepare-subaccount-review
+capability_name: Prepare sub-account and reach review
+capability_description: >-
+  Look up a member, populate a new sub-account request, extract its review reference,
+  and stop before the irreversible create action.
+goal: >-
+  Look up member {{member_id}}, prepare a {{account_type}} sub-account named
+  {{nickname}} with an opening deposit of {{opening_deposit}}, extract the review
+  reference, and stop on the review screen without creating the account.
+target:
+  surface: web
+  app_family: legacy-cu-console
+  entrypoint_template: http://127.0.0.1:8765/tenant/{{tenant}}
+  recorded_variant: acme
+  version: demo-1
+  variant_input: tenant
+contract:
+  inputs:
+    - name: tenant
+      type: string
+      description: Institution configuration variant.
+      sensitivity: public
+      validation:
+        enum: [acme, pine]
+    - name: member_id
+      type: string
+      description: Synthetic member identifier used for lookup.
+      sensitivity: pii
+      validation:
+        pattern: "^[0-9]{5}$"
+    - name: account_type
+      type: string
+      description: Sub-account product type.
+      sensitivity: internal
+      validation:
+        enum: [Savings, Checking, Money Market]
+    - name: nickname
+      type: string
+      description: Display nickname for the prepared account.
+      sensitivity: internal
+      validation:
+        pattern: "^.{1,40}$"
+    - name: opening_deposit
+      type: money
+      description: Opening deposit amount; demo range is 0.00 through 5000.00.
+      sensitivity: financial
+      validation:
+        minimum: 0
+        maximum: 5000
+  outputs:
+    - name: review_reference
+      type: string
+      description: Deterministic reference shown on the non-mutating review screen.
+      sensitivity: internal
+outcomes:
+  - code: member_not_found
+    classification: business_outcome
+    description: No member exists for the supplied identifier.
+    when:
+      - kind: page_contains
+        expected: "No member found"
+        timeout_ms: 75
+        description: The app returned a legitimate not-found result.
+    result:
+      member_found: false
+  - code: validation_error
+    classification: business_outcome
+    description: The application rejected invocation data as invalid.
+    when:
+      - kind: page_contains
+        expected: "Validation error|Validation Error"
+        timeout_ms: 75
+        description: The app displayed a known validation result.
+    result:
+      accepted: false
+  - code: permission_denied
+    classification: hard_failure
+    description: The current operator is not authorized to service this member.
+    when:
+      - kind: page_contains
+        expected: "Permission denied"
+        timeout_ms: 75
+        description: A permission error is visible.
+  - code: manual_identity_review
+    classification: human_required
+    description: A human must complete the identity review in the same live session.
+    when:
+      - kind: page_contains
+        expected: "Manual Identity Review Required"
+        timeout_ms: 75
+        description: A manual-review gate is visible.
+  - code: transient_host_delay
+    classification: recoverable
+    description: The legacy host is temporarily slow and advertises an automatic retry.
+    when:
+      - kind: page_contains
+        expected: "Temporary host delay"
+        timeout_ms: 75
+        description: A known transient interstitial is visible.
+    retry:
+      max_attempts: 3
+      backoff_ms: 500
+      retry_on: [transient_load]
+safety:
+  allowed_actions: [navigate, click, fill, select, press, wait, extract]
+  allowed_origins: [http://127.0.0.1:8765]
+  allowed_path_patterns:
+    - "^/health$"
+    - "^/tenant/[^/]+(?:/.*)?$"
+  max_unattended_risk: reversible
+  blocked_control_name_patterns:
+    - "confirm\\s+and\\s+create"
+    - "delete"
+    - "post transaction"
+  require_human_for: [irreversible]
+  never_persist: [pii, financial, secret]
+compatibility:
+  vendor_product: Legacy Credit Union Console
+  supported_versions: [demo-1]
+  tenant_overrides: {}
+  drift_fingerprint:
+    frame_name: workspace
+    form_fields: member_id,account_type,nickname,opening_deposit,review_reference
+max_steps: 15
+timeout_seconds: 120
