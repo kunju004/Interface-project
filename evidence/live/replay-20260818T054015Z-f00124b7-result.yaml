@@ -1,0 +1,19 @@
+run_id: replay-20260818T054015Z-f00124b7
+capability_id: legacy-cu.prepare-subaccount-review
+status: business_outcome
+outcome_code: member_not_found
+outputs:
+  member_found: false
+evidence:
+  log_path: evidence/live/replay-20260818T054015Z-f00124b7.jsonl
+  screenshots:
+  - evidence/live/replay-20260818T054015Z-f00124b7-start.png
+  trace_path: evidence/live/replay-20260818T054015Z-f00124b7-trace.zip
+  result_path: evidence/live/replay-20260818T054015Z-f00124b7-result.yaml
+metrics:
+  started_at: '2026-08-18T05:40:15.372422Z'
+  finished_at: '2026-08-18T05:40:17.983187Z'
+  duration_ms: 2610
+  steps_attempted: 2
+  retries: 0
+  model_calls: 0
