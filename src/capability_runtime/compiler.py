@@ -170,7 +170,7 @@ def compile_artifact(
         ),
         target=request.target, contract=request.contract,
         steps=[item.action for item in recorded if item.action is not None],
-        success_condition=build_success_condition(finish_decision, finish_observation),
+        success_condition=build_success_condition(finish_decision, finish_observation, recorded),
         outcomes=request.outcomes, safety=request.safety, compatibility=request.compatibility,
     )
     return artifact.seal()

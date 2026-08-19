@@ -496,6 +496,9 @@ class PlaywrightSurface:
         if condition.kind == ConditionKind.VALUE_EQUALS:
             value = await locator.input_value()
             return value == (expected or ""), value
+        if condition.kind == ConditionKind.VALUE_NOT_EMPTY:
+            value = await locator.input_value()
+            return bool(value.strip()), value
         return False, f"unsupported condition: {condition.kind.value}"
 
     async def _narrow_by_fingerprint(self, locator: Locator, fingerprint: ControlFingerprint) -> Locator | None:

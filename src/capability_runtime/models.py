@@ -73,6 +73,7 @@ class ConditionKind(StrEnum):
     HIDDEN = "hidden"
     TEXT_MATCHES = "text_matches"
     VALUE_EQUALS = "value_equals"
+    VALUE_NOT_EMPTY = "value_not_empty"
     URL_MATCHES = "url_matches"
     PAGE_CONTAINS = "page_contains"
     NETWORK_IDLE = "network_idle"

@@ -122,4 +122,4 @@ compatibility:
     frame_name: workspace
     form_fields: member_id,account_type,nickname,opening_deposit,review_reference
 max_steps: 15
-timeout_seconds: 120
+timeout_seconds: 240
